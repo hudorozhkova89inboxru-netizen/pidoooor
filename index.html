@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для любимой пикули</title>
+    <link rel="stylesheet" href="style.css">
+
+<body>
+
+    <!-- ЭЛЕМЕНТ ДЛЯ ЗВУКА -->
+    <!-- Замените "love_song.mp3" на путь к вашему аудиофайлу -->
+    <audio id="loveSound" src="самая.mp3" preload="auto"></audio>
+
+    <div class="container">
+        <!-- Фотография в форме сердца (скрыта по умолчанию классом show в JS) -->
+        <div id="heartPhoto" class="heart-clip">
+            <!-- ЗАМЕНИ ССЫЛКУ НИЖЕ НА ПУТЬ К ЕЕ ФОТО (например, "my_love.jpg") -->
+            <img src="пикуля.jpg" alt="Любимка">
+        </div>
+
+        <!-- Заглушка, пока фото не показано -->
+        <div class="heart-placeholder">❤️</div>
+
+        <h1>Во имя самого хрустящего пикули....</h1>
+        
+        <p id="mainText">
+           <a href="бака.mp4" target="_blank"> тапай.</a>
+        </p>
+
+        <!-- КНОПКА, ЗАПУСКАЮЩАЯ ВСЕ -->
+        <button id="magicButton" class="btn" onclick="revealSurprise()">......тапнуть</button>
+    </div>
+
+    <script>
+        function revealSurprise() {
+            const btn = document.getElementById('magicButton');
+            const photoContainer = document.getElementById('heartPhoto');
+            const text = document.getElementById('mainText');
+            const sound = document.getElementById('loveSound');
+        
+
+            // 1. Показываем фотографию
+            photoContainer.classList.add('show');
+
+            // 2. Запускаем звук
+            // Современные браузеры могут блокировать автовоспроизведение, 
+            // но запуск по клику на кнопку разрешен почти всегда.
+            sound.play().catch(error => {
+                console.log("Воспроизведение звука заблокировано браузером. Убедитесь, что вы нажали на кнопку.");
+            });
+
+            // 3. Меняем текст и заголовок
+            document.querySelector('h1').innerText = 'люлблюл тбяяяяяяя';
+            text.innerHTML = 'тысамая лучшая цундере-бакаааа.<br>Спасивыо, что ты есть🥰';
+
+            // 4. Меняем стиль кнопки и делаем её неактивной
+            btn.innerText = 'для тебя сердечки стырил';
+            btn.classList.add('clicked');
+            btn.onclick = null; // Отключаем повторные нажатия
+
+            // 5. Запускаем салют из сердечек
+            for (let i = 0; i < 40; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('falling-heart');
+                    heart.innerHTML = '❤️';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    heart.style.opacity = Math.random();
+                    heart.style.fontSize = (Math.random() * 25 + 15) + 'px';
+                    
+                    document.body.appendChild(heart);
+
+                    // Удаляем сердечко после окончания анимации
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 4000);
+                }, i * 80);
+            }
+        }
+
+        // Плавное появление весенних цветов на фоне по времени
+        setInterval(() => {
+            if (Math.random() > 0.3) return; // Урежем частоту появления
+            const heart = document.createElement('div');
+            heart.classList.add('falling-heart');
+            heart.innerHTML = '🌸';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 4 + 3) + 's';
+            heart.style.opacity = Math.random() * 0.5;
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 7000);
+        }, 1500);
+    </script>
+
+</body>
+</html>
+<div style="min-height: 60vh; padding: 20px;">
+  </div>
+
+  <!-- ФУТЕР -->
+    <div class="footer-content">
+     <footer>
+    <div class="footer-content">
+      <div class="slot-machine">
+        <div class="slots-container">
+          <div class="slot" id="slot1"><div class="content">🍒</div></div>
+          <div class="slot" id="slot2"><div class="content">🍋</div></div>
+          <div class="slot" id="slot3"><div class="content">🍇</div></div>
+        </div>
+        <button class="spin-button" id="spinBtn">Крутить!</button>
+        <div class="status-message" id="statusMsg"></div>
+      </div>
+      
+      <p style="margin-top: 25px;">&copy; 2026 ,ehvfklf. Разработка подвала.</p>
+    </div>
+  </footer>
+
+  <script>
+    // ВСТАВЬТЕ СЮДА ССЫЛКУ НА ВАШЕ ИЗОБРАЖЕНИЕ ДЛЯ ДЖЕКПОТА
+    const jackpotImageSrc = 'гит.jpg'; 
+
+    // Обычные символы-эмодзи для пустых прокруток
+    const normalSymbols = ['🍒', '🍋', '🍇', '🍉'];
+
+    let spinCount = 0;
+    const spinBtn = document.getElementById('spinBtn');
+    const statusMsg = document.getElementById('statusMsg');
+    const slots = [
+      document.getElementById('slot1'),
+      document.getElementById('slot2'),
+      document.getElementById('slot3')
+    ];
+
+    // Функция для запуска салюта из конфетти
+    function launchConfetti() {
+      const duration = 3 * 1000; // Конфетти будет лететь 3 секунды
+      const end = Date.now() + duration;
+
+      (function frame() {
+        // Выстрел слева
+        confetti({
+          particleCount: 5,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0, y: 0.8 }
+        });
+        // Выстрел справа
+        confetti({
+          particleCount: 5,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1, y: 0.8 }
+        });
+
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      }());
+    }
+
+    spinBtn.addEventListener('click', () => {
+      spinCount++;
+      spinBtn.disabled = true;
+      statusMsg.textContent = "";
+
+      // Включаем анимацию
+      slots.forEach(slot => slot.classList.add('spinning'));
+
+      slots.forEach((slot, index) => {
+        setTimeout(() => {
+          slot.classList.remove('spinning');
+          const contentDiv = slot.querySelector('.content');
+
+          if (spinCount === 3) {
+            // Третий клик: Гарантированный джекпот
+            contentDiv.innerHTML = `<img src="${jackpotImageSrc}" alt="Jackpot">`;
+          } else {
+            // Первые два раза: разные случайные эмодзи-фрукты
+            let symbolIndex = (index + spinCount) % normalSymbols.length;
+            contentDiv.innerHTML = normalSymbols[symbolIndex];
+          }
+
+          // Финал анимации последнего слота
+          if (index === slots.length - 1) {
+            spinBtn.disabled = false;
+            if (spinCount === 3) {
+              statusMsg.textContent = "🎉 ДЖЕКПОТ! вы гитлер! 🎉";
+              launchConfetti(); // Запуск эффекта
+            } else {
+              statusMsg.textContent = "Попробуйте еще раз!";
+            }
+          }
+        }, (index + 1) * 600);
+      });
+    });
+  </script>
+</body>
+</html>

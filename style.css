@@ -1,0 +1,267 @@
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(255, 75, 110, 0.15);
+            max-width: 500px;
+            width: 100%;
+            animation: fadeIn 1.5s ease-in-out;
+            position: relative;
+        }
+
+        /* КОНТЕЙНЕР ДЛЯ ФОТО-СЕРДЦА (СКРЫТ ИЗНАЧАЛЬНО) */
+        .heart-clip {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 30px;
+            background-color: #ff4b6e;
+            display: none; /* Скрываем фото! */
+            aspect-ratio: 1;
+            /* Анимация пульсации включится вместе с фото */
+            clip-path: path("M 100,60 C 100,60 80,20 40,20 C 10,20 0,45 0,70 C 0,115 50,150 100,190 C 150,150 200,115 200,70 C 200,45 190,20 160,20 C 120,20 100,60 100,60 Z");
+            position: relative;
+        }
+
+        /* Класс, который покажет сердце */
+        .heart-clip.show {
+            display: inline-block;
+            animation: beat 1.8s infinite cubic-bezier(0.215, 0.610, 0.355, 1), fadeInPhoto 1s ease-out;
+        }
+
+        .heart-clip img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%; /* Дополнительная обрезка для надежности */
+        }
+
+        /* Заглушка вместо сердца до нажатия (чтобы контент не прыгал) */
+        .heart-placeholder {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 30px;
+            background-color: #ffe5ec;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff758c;
+            font-size: 5rem;
+            animation: pulse 2s infinite;
+        }
+        
+        .heart-clip.show + .heart-placeholder {
+            display: none; /* Прячем заглушку, когда фото показано */
+        }
+
+        h1 {
+            color: #ff4b6e;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #4a4a4a;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            transition: opacity 0.5s;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff4b6e, #ff758c);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 75, 110, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+            position: relative;
+            z-index: 10;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 75, 110, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        /* Кнопка меняется после нажатия */
+        .btn.clicked {
+            background: #ffc2d1;
+            color: #ff4b6e;
+            box-shadow: none;
+            cursor: default;
+        }
+
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInPhoto {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes beat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.08); }
+            40% { transform: scale(1); }
+            55% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 117, 140, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 117, 140, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 117, 140, 0); }
+        }
+
+        /* Спадающие сердечки на фоне */
+        .falling-heart {
+            position: fixed;
+            top: -20px;
+            color: #ff758c;
+            font-size: 20px;
+            pointer-events: none;
+            animation: fall linear forwards;
+            z-index: -1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    /* Базовые стили для футера */
+    footer {
+      background-color: #1a1a2e;
+      color: #fff;
+      padding: 40px 20px;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      border-top: 4px solid #e94560;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto 30px auto;
+    }
+
+    /* Стили слота (игрового автомата) */
+    .slot-machine {
+      background: linear-gradient(145deg, #16213e, #0f172a);
+      border: 5px solid #e94560;
+      border-radius: 15px;
+      display: inline-block;
+      padding: 20px;
+      box-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
+    }
+
+    .slots-container {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      background-color: #000;
+      padding: 15px;
+      border-radius: 10px;
+      border: 2px solid #0f172a;
+    }
+
+    .slot {
+      width: 100px;
+      height: 100px;
+      background-color: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .slot img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      transition: transform 0.1s ease-in-out;
+    }
+
+    /* Анимация вращения */
+    @keyframes spinAnim {
+      0% { transform: translateY(-100px); opacity: 0; }
+      50% { transform: translateY(100px); opacity: 0; }
+      51% { transform: translateY(-100px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    .spinning img {
+      animation: spinAnim 0.15s linear infinite;
+    }
+
+    /* Кнопка запуска */
+    .spin-button {
+      margin-top: 20px;
+      background-color: #e94560;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 5px #951c30;
+      transition: all 0.1s ease;
+    }
+
+    .spin-button:active {
+      box-shadow: 0 2px #951c30;
+      transform: translateY(3px);
+    }
+
+    .spin-button:disabled {
+      background-color: #555;
+      box-shadow: none;
+      transform: none;
+      cursor: not-allowed;
+    }
+
+    /* Сообщение о выигрыше */
+    .status-message {
+      margin-top: 15px;
+      font-size: 20px;
+      height: 24px;
+      font-weight: bold;
+      color: #00ff66;
+      text-shadow: 0 0 10px rgba(0,255,102,0.5);
+    }
